@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Productos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #001f3f; /* Azul oscuro */
+      color: #fff;
+    }
+    header {
+      background-color: #001530; /* Azul más oscuro */
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-width: 120px;
+      margin-bottom: 10px;
+    }
+    .search-container {
+      text-align: center;
+      margin: 20px;
+    }
+    .search-container input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 5px;
+      border: none;
+    }
+    .catalogo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .producto {
+      background-color: #003366;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      padding: 15px;
+      text-align: center;
+    }
+    .producto img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .producto h3 {
+      margin: 10px 0;
+      font-size: 18px;
+      color: #fff;
+    }
+    .producto p {
+      margin: 5px 0;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Aquí va tu logo -->
+    <img src="logo.png" alt="Logo de la tienda">
+    <h1>Catálogo de Productos en Stock</h1>
+    <p>Bienvenido a nuestra tienda, aquí podrás ver lo que tenemos disponible.</p>
+  </header>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+  </div>
+
+  <main class="catalogo" id="catalogo">
+    <!-- 50 productos -->
+    <div class="producto" data-name="Producto 1"><img src="producto1.jpg" alt="Producto 1"><h3>Producto 1</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 2"><img src="producto2.jpg" alt="Producto 2"><h3>Producto 2</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 3"><img src="producto3.jpg" alt="Producto 3"><h3>Producto 3</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 4"><img src="producto4.jpg" alt="Producto 4"><h3>Producto 4</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 5"><img src="producto5.jpg" alt="Producto 5"><h3>Producto 5</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 6"><img src="producto6.jpg" alt="Producto 6"><h3>Producto 6</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 7"><img src="producto7.jpg" alt="Producto 7"><h3>Producto 7</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 8"><img src="producto8.jpg" alt="Producto 8"><h3>Producto 8</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 9"><img src="producto9.jpg" alt="Producto 9"><h3>Producto 9</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <div class="producto" data-name="Producto 10"><img src="producto10.jpg" alt="Producto 10"><h3>Producto 10</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+    <!-- Continuar con los productos hasta 50 -->
+    <div class="producto" data-name="Producto 50"><img src="producto50.jpg" alt="Producto 50"><h3>Producto 50</h3><p>Precio: $0.00</p><p>Disponible</p></div>
+  </main>
+
+  <script>
+    function buscarProducto() {
+      let input = document.getElementById('searchInput').value.toLowerCase();
+      let productos = document.querySelectorAll('.producto');
+      productos.forEach(producto => {
+        let nombre = producto.getAttribute('data-name').toLowerCase();
+        if(nombre.includes(input)) {
+          producto.style.display = '';
+        } else {
+          producto.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
