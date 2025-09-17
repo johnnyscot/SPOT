@@ -19,7 +19,7 @@
       text-align: center;
     }
     header img {
-      max-width: 120px;
+      max-width: 100px;
       margin-bottom: 10px;
     }
     .search-container {
@@ -28,14 +28,15 @@
     }
     .search-container input {
       padding: 10px;
-      width: 200px;
+      width: 80%;
+      max-width: 300px;
       border-radius: 5px;
       border: none;
     }
     .catalogo {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
       padding: 20px;
     }
     .producto {
@@ -86,7 +87,7 @@
     <div class="producto" data-name="Producto 8"><img src="producto8.jpg" alt="Producto 8"><h3>Producto 8</h3><p>Precio: $0.00</p><p>Disponible</p></div>
     <div class="producto" data-name="Producto 9"><img src="producto9.jpg" alt="Producto 9"><h3>Producto 9</h3><p>Precio: $0.00</p><p>Disponible</p></div>
     <div class="producto" data-name="Producto 10"><img src="producto10.jpg" alt="Producto 10"><h3>Producto 10</h3><p>Precio: $0.00</p><p>Disponible</p></div>
-    <!-- Continuar con los productos hasta 50 -->
+    <!-- Continuar con los productos hasta Producto 50 -->
     <div class="producto" data-name="Producto 50"><img src="producto50.jpg" alt="Producto 50"><h3>Producto 50</h3><p>Precio: $0.00</p><p>Disponible</p></div>
   </main>
 
@@ -96,11 +97,7 @@
       let productos = document.querySelectorAll('.producto');
       productos.forEach(producto => {
         let nombre = producto.getAttribute('data-name').toLowerCase();
-        if(nombre.includes(input)) {
-          producto.style.display = '';
-        } else {
-          producto.style.display = 'none';
-        }
+        producto.style.display = nombre.includes(input) ? '' : 'none';
       });
     }
   </script>
